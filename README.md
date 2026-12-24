@@ -114,11 +114,15 @@ Update `STUDENT_NAME` and `STUDENT_ROLL_NUMBER` in `frontend/src/App.jsx` with y
 
 ## REST API Endpoints
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/api/complaints` | Submit a new complaint (status defaults to `Pending`) |
-| `GET` | `/api/complaints` | Get all complaints (supports `rollNumber`, `category`, `status` query params) |
-| `GET` | `/api/complaints/:id` | Get single complaint details |
-| `PUT` | `/api/complaints/:id` | Update complaint details or status |
-| `DELETE` | `/api/complaints/:id` | Delete a complaint |
-| `GET` | `/api/dashboard` | Get complaint counts (`total`, `pending`, `inProgress`, `resolved`) and recent complaints |
+| Method   | Endpoint              | Description                                                                               |
+| :------- | :-------------------- | :---------------------------------------------------------------------------------------- |
+| `POST`   | `/api/complaints`     | Submit a new complaint (status defaults to `Pending`)                                     |
+| `GET`    | `/api/complaints`     | Get all complaints (supports `rollNumber`, `category`, `status` query params)             |
+| `GET`    | `/api/complaints/:id` | Get single complaint details                                                              |
+| `PUT`    | `/api/complaints/:id` | Update complaint details or status                                                        |
+| `DELETE` | `/api/complaints/:id` | Delete a complaint                                                                        |
+| `GET`    | `/api/dashboard`      | Get complaint counts (`total`, `pending`, `inProgress`, `resolved`) and recent complaints |
+
+Backend URL= https://campus-complaint-backend-uguy.onrender.com
+
+Fronted URL= https://campus-complaint-frontend-gpiu.onrender.com/
