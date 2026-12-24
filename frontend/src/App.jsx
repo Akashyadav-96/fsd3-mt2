@@ -7,7 +7,7 @@ import ComplaintDetails from './pages/ComplaintDetails';
 
 // Update these constants with your Name and Roll Number for exam submission
 const STUDENT_NAME = 'Akash Yadav';
-const STUDENT_ROLL_NUMBER = '2500320100126r';
+const STUDENT_ROLL_NUMBER = '2500320100126';
 
 function App() {
   return (
