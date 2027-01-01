@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
-import { Eye, Trash2 } from 'lucide-react';
-import StatusBadge from './StatusBadge';
+import { Link } from "react-router-dom";
+import { Eye, Trash2 } from "lucide-react";
+import StatusBadge from "./StatusBadge";
 
-const STATUS_OPTIONS = ['Pending', 'In Progress', 'Resolved'];
+const STATUS_OPTIONS = ["Pending", "In Progress", "Resolved"];
 
 function ComplaintList({
   complaints,
@@ -40,7 +40,7 @@ function ComplaintList({
               <td>
                 <div style={{ fontWeight: 600 }}>{complaint.studentName}</div>
                 {!compact && (
-                  <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                  <div style={{ fontSize: "0.8rem", color: "#64748b" }}>
                     {complaint.email}
                   </div>
                 )}
@@ -54,10 +54,10 @@ function ComplaintList({
                 <StatusBadge status={complaint.status} />
               </td>
               <td>
-                {new Date(complaint.createdAt).toLocaleDateString('en-IN', {
-                  day: '2-digit',
-                  month: 'short',
-                  year: 'numeric',
+                {new Date(complaint.createdAt).toLocaleDateString("en-IN", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
                 })}
               </td>
               <td>
@@ -76,7 +76,9 @@ function ComplaintList({
                       className="inline-status-select"
                       value={complaint.status}
                       disabled={updatingId === complaint._id}
-                      onChange={(e) => onStatusChange(complaint._id, e.target.value)}
+                      onChange={(e) =>
+                        onStatusChange(complaint._id, e.target.value)
+                      }
                       aria-label={`Change status for ${complaint.rollNumber}`}
                     >
                       {STATUS_OPTIONS.map((statusOption) => (
@@ -107,5 +109,4 @@ function ComplaintList({
     </div>
   );
 }
-
 export default ComplaintList;

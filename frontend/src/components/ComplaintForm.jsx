@@ -1,56 +1,56 @@
-import { useState } from 'react';
-import { Send } from 'lucide-react';
+import { useState } from "react";
+import { Send } from "lucide-react";
 
 const CATEGORIES = [
-  'Classroom',
-  'Laboratory',
-  'Library',
-  'Washroom',
-  'Electricity',
-  'Internet',
-  'Other',
+  "Classroom",
+  "Laboratory",
+  "Library",
+  "Washroom",
+  "Electricity",
+  "Internet",
+  "Other",
 ];
 
 const INITIAL_FORM = {
-  studentName: '',
-  rollNumber: '',
-  email: '',
-  category: 'Classroom',
-  location: '',
-  description: '',
+  studentName: "",
+  rollNumber: "",
+  email: "",
+  category: "Classroom",
+  location: "",
+  description: "",
 };
 
 function ComplaintForm({ onSubmit, isSubmitting }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
-  const [validationError, setValidationError] = useState('');
+  const [validationError, setValidationError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (validationError) setValidationError('');
+    if (validationError) setValidationError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.studentName.trim().length < 2) {
-      setValidationError('Student name must be at least 2 characters.');
+      setValidationError("Student name must be at least 2 characters.");
       return;
     }
     if (formData.rollNumber.trim().length < 2) {
-      setValidationError('Please enter a valid roll number.');
+      setValidationError("Please enter a valid roll number.");
       return;
     }
     if (!/^\S+@\S+\.\S+$/.test(formData.email.trim())) {
-      setValidationError('Please enter a valid email address.');
+      setValidationError("Please enter a valid email address.");
       return;
     }
     if (formData.location.trim().length < 2) {
-      setValidationError('Please specify the campus location.');
+      setValidationError("Please specify the campus location.");
       return;
     }
     if (formData.description.trim().length < 10) {
-      setValidationError('Description must be at least 10 characters.');
+      setValidationError("Description must be at least 10 characters.");
       return;
     }
 
@@ -175,14 +175,23 @@ function ComplaintForm({ onSubmit, isSubmitting }) {
         </div>
       </div>
 
-      <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
-        <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+      <div
+        style={{
+          marginTop: "20px",
+          display: "flex",
+          justifyContent: "flex-end",
+        }}
+      >
+        <button
+          type="submit"
+          className="btn btn-primary"
+          disabled={isSubmitting}
+        >
           <Send size={16} />
-          <span>{isSubmitting ? 'Submitting...' : 'Submit Complaint'}</span>
+          <span>{isSubmitting ? "Submitting..." : "Submit Complaint"}</span>
         </button>
       </div>
     </form>
   );
 }
-
 export default ComplaintForm;

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
 import {
   Building2,
   ClipboardList,
@@ -7,7 +7,7 @@ import {
   Menu,
   PlusCircle,
   X,
-} from 'lucide-react';
+} from "lucide-react";
 
 function Navbar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -17,11 +17,11 @@ function Navbar() {
   return (
     <>
       <div
-        className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`}
+        className={`sidebar-overlay ${sidebarOpen ? "open" : ""}`}
         onClick={closeSidebar}
       />
 
-      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-header">
           <div className="sidebar-logo">
             <Building2 size={22} />
@@ -37,7 +37,7 @@ function Navbar() {
             to="/"
             end
             onClick={closeSidebar}
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
           >
             <LayoutDashboard size={18} />
             <span>Dashboard</span>
@@ -46,7 +46,7 @@ function Navbar() {
           <NavLink
             to="/submit"
             onClick={closeSidebar}
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
           >
             <PlusCircle size={18} />
             <span>Submit Complaint</span>
@@ -55,7 +55,7 @@ function Navbar() {
           <NavLink
             to="/complaints"
             onClick={closeSidebar}
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
           >
             <ClipboardList size={18} />
             <span>All Complaints</span>
@@ -64,7 +64,8 @@ function Navbar() {
 
         <div className="sidebar-info-box">
           <strong>Helpdesk Support</strong>
-          Report classroom, lab, library, electricity, internet, or washroom issues for quick resolution.
+          Report classroom, lab, library, electricity, internet, or washroom
+          issues for quick resolution.
         </div>
       </aside>
 
@@ -78,7 +79,9 @@ function Navbar() {
           >
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <h2 className="topbar-title">Campus Facility Complaint Management System</h2>
+          <h2 className="topbar-title">
+            Campus Facility Complaint Management System
+          </h2>
         </div>
 
         <span className="topbar-badge">Admin Portal</span>
@@ -86,5 +89,4 @@ function Navbar() {
     </>
   );
 }
-
 export default Navbar;
